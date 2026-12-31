@@ -1,0 +1,19 @@
+e30f5ed docs: backend README with API reference
+1222957 chore(mongoose): replace deprecated {new:true} with returnDocument:'after'
+586ca14 fix(api): expose contract-required 5xx error messages
+749bb5b fix(auth): require verifyToken on every admin crop route
+0ade26e chore(env): env example and KrishiHaat keys
+843211f feat(seed): KrishiHaat demo data seeder
+873797a refactor(app): feature-based app entry, remove flat MentorLagbe server
+4cc42e9 feat(admin): aggregation stats and operator verification
+38cad05 feat(profile): profile update endpoint
+b9fcec0 feat(ai): Gemini assistant, crop tips, batch description and price suggestion
+4be70dc feat(payment): SSLCommerz init + validation callbacks with atomic stock decrement
+7447493 feat(order): pre-order creation with server-side totals
+62ff2da feat(batch): batch model, server-side search/filter/sort/pagination
+6299970 feat(crop): crop model with admin CRUD
+7402e95 feat(auth): JWT verification + role middlewares (user/operator/admin)
+1c54617 feat(core): centralised env config, async handler, tranId util, error middleware
+2d3a135 chore(deps): add mongoose, drop unused jsonwebtoken
+526c15b first commit
+09cda6a Initial commit
