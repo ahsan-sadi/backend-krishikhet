@@ -1,15 +1,14 @@
 {
-  "name": "backend-mentorlagbe",
+  "name": "backend-krishihaat",
   "version": "1.0.0",
-  "description": "",
+  "description": "KrishiHaat — farm-to-home harvest pre-order API for Bangladesh",
   "license": "ISC",
   "author": "",
   "type": "module",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "nodemon index.js",
-    "start": "nodemon index.js",
+    "start": "node index.js",
     "seed": "node seed.js"
   },
   "dependencies": {
@@ -17,8 +16,8 @@
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
     "jose": "^6.2.18",
-    "jsonwebtoken": "^9.0.3",
-    "mongodb": "^7.9.1"
+    "mongodb": "^7.9.1",
+    "mongoose": "^9.14.2"
   },
   "devDependencies": {
     "nodemon": "^3.1.14"
