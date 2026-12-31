@@ -85,6 +85,7 @@ export async function createOrder(body, user) {
       "Could not start payment with SSLCommerz. Please try again.",
     );
     failure.status = 502;
+    failure.expose = true; // contract: the buyer sees this message
     throw failure;
   }
 }

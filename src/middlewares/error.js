@@ -10,14 +10,17 @@ export function errorHandler(err, req, res, next) {
 
   const status = Number(err?.status || err?.statusCode) || 500;
 
-  if (status >= 500) {
+  if (err?.expose) {
+    /* deliberate API error (already warned about where it was raised) */
+    console.warn(`[${status}]`, err?.message);
+  } else if (status >= 500) {
     console.error("[error]", err);
   } else {
     console.warn(`[${status}]`, err?.message);
   }
 
   const message =
-    status < 500
+    status < 500 || err?.expose === true
       ? err?.message || "Bad request"
       : "Internal server error";
 

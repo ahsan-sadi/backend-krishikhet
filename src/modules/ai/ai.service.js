@@ -8,6 +8,7 @@ const BUSY_MESSAGE =
 function busyError() {
   const err = new Error(BUSY_MESSAGE);
   err.status = 503;
+  err.expose = true; // the friendly message is part of the API contract
   return err;
 }
 

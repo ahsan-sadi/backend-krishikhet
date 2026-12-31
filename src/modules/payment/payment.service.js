@@ -12,6 +12,7 @@ import {
 function httpError(status, message) {
   const err = new Error(message);
   err.status = status;
+  err.expose = true; // SSLCommerz messages are meant for the client
   return err;
 }
 
@@ -174,7 +175,7 @@ export async function processSuccess(valId, tranId) {
       availableKg: { $gte: order.quantityKg },
     },
     { $inc: { availableKg: -order.quantityKg } },
-    { new: true },
+    { returnDocument: "after" },
   );
 
   const paymentFields = {
