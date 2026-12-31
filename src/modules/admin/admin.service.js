@@ -34,7 +34,7 @@ export async function verifyOperatorAccount(id, isVerified) {
   return User.findByIdAndUpdate(
     id,
     { $set: { isVerified: Boolean(isVerified) } },
-    { new: true },
+    { returnDocument: "after" },
   )
     .select("-password")
     .lean();

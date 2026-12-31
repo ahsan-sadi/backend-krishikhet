@@ -19,7 +19,7 @@ export const updateProfile = asyncHandler(async (req, res) => {
   const profile = await User.findByIdAndUpdate(
     req.user._id,
     { $set: updates },
-    { new: true, runValidators: true },
+    { returnDocument: "after", runValidators: true },
   ).lean();
 
   if (!profile) return res.status(404).json({ error: "User not found" });

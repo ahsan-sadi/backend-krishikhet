@@ -49,7 +49,7 @@ export async function updateCrop(id, data) {
 
   try {
     const crop = await Crop.findByIdAndUpdate(id, updates, {
-      new: true,
+      returnDocument: "after",
       runValidators: true,
     }).lean();
     if (!crop) throw httpError(404, "Crop not found");
@@ -66,7 +66,7 @@ export async function setCropStatus(id, isActive) {
   const crop = await Crop.findByIdAndUpdate(
     id,
     { isActive: Boolean(isActive) },
-    { new: true },
+    { returnDocument: "after" },
   ).lean();
   if (!crop) throw httpError(404, "Crop not found");
   return crop;

@@ -235,7 +235,7 @@ export async function updateBatch(id, body, user) {
 
   if (!Object.keys(updates).length) throw httpError(400, "Nothing to update");
 
-  return Batch.findByIdAndUpdate(id, updates, { new: true }).lean();
+  return Batch.findByIdAndUpdate(id, updates, { returnDocument: "after" }).lean();
 }
 
 export async function deleteBatch(id, user) {
@@ -298,7 +298,7 @@ export async function changeBatchStatus(id, nextStatus, user) {
   }
 
   const status = await transition(batch._id);
-  return Batch.findByIdAndUpdate(id, { status }, { new: true }).lean();
+  return Batch.findByIdAndUpdate(id, { status }, { returnDocument: "after" }).lean();
 }
 
 export async function getBatchOrders(id, user) {
